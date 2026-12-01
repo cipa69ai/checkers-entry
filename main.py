@@ -1,6 +1,6 @@
 import json,os,sys,urllib.request as u,urllib.error as e
 U=os.environ.get("MAKEFUN_ENV_URL") or sys.exit("no env")
-F="abcdefgh";N=0;NB=6000;TT={};HI={}
+F="abcdefgh";N=0;NB=6000;TT={}
 def nb(i,d,g):
  r=i//4;f=(i&3)*2+(r&1);r+=d;f+=g
  return r*4+f//2 if 0<=r<8 and 0<=f<8 else -1
@@ -69,13 +69,13 @@ def sr(b,s,d,a,be,pl,q):
  m=gn(b,s)
  if not m:return-9999+pl
  t3=t[3]if t else 0
- m.sort(key=lambda x:(x!=t3,not cp(x),-HI.get(x,0),-len(x)))
+ m.sort(key=lambda x:(x!=t3,not cp(x),-len(x)))
  a0=a;v=-99999;bm=m[0]
  for x in m:
   w=-sr(ap(b,x),4-s,d-1,-be,-a,pl+1,0 if cp(x)else q+1)
   if w>v:v=w;bm=x
   if v>a:a=v
-  if a>=be:HI[x]=HI.get(x,0)+d*d;break
+  if a>=be:break
  TT[k]=(d,v,0 if v>a0 and v<be else 1 if v>=be else 2,bm)
  if len(TT)>300000:TT.clear()
  return v
