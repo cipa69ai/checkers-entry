@@ -29,7 +29,8 @@ def gn(b,s,c=0):
 def ap(b,m):
  c=bytearray(b);p=c[m[0]];c[m[0]]=0
  for a,d in zip(m,m[1:]):
-  r=a//4;f=(a&3)*2+(r&1);t=d//4;h=(d&3)*2+(t&1);c[(r+t)//2*4+((f+h)//2)//2]=0
+  r=a//4;f=(a&3)*2+(r&1);t=d//4;h=(d&3)*2+(t&1)
+  if abs(t-r)==2:c[(r+t)//2*4+((f+h)//2)//2]=0
  c[m[-1]]=p+1 if p in(1,3)and m[-1]//4==(7 if p==1 else 0)else p
  return bytes(c)
 def cp(m):return len(m)>2 or abs(m[1]//4-m[0]//4)==2
