@@ -49,7 +49,7 @@ def qs(b,s,a,be,q):
  m=gn(b,s)
  if not m:return-9999
  if not any(cp(x)for x in m):return ev(b)if s==1 else-ev(b)
- v=-99999
+ m.sort(key=lambda x:-len(x));v=-99999
  for x in m:
   v=max(v,-qs(ap(b,x),4-s,-be,-a,0));a=max(a,v)
   if a>=be:break
@@ -67,7 +67,8 @@ def sr(b,s,d,a,be,pl,q):
   if a>=be:return t[1]
  m=gn(b,s)
  if not m:return-9999+pl
- if t and t[3]in m:m.remove(t[3]);m=[t[3]]+m
+ t3=t[3]if t else 0
+ m.sort(key=lambda x:(x!=t3,not cp(x),-len(x)))
  a0=a;v=-99999;bm=m[0]
  for x in m:
   w=-sr(ap(b,x),4-s,d-1,-be,-a,pl+1,0 if cp(x)else q+1)
@@ -78,7 +79,7 @@ def sr(b,s,d,a,be,pl,q):
  if len(TT)>300000:TT.clear()
  return v
 def rt(b,s,ms,d,q):
- a=-99999;v=-99999;bm=ms[0]
+ a=-99999;v=-99999;bm=ms[0];ms.sort(key=lambda x:(not cp(x),-len(x)))
  for x in ms:
   w=-sr(ap(b,x),4-s,d-1,-99999,-a,1,0 if cp(x)else q+1)
   if w>v:v=w;bm=x
@@ -86,11 +87,10 @@ def rt(b,s,ms,d,q):
  return bm
 def ch(b,s,ms,q):
  global NB,N
- pc=sum(1 for p in b if p);NB=20000 if pc>=18 else 40000 if pc>=12 else 80000
+ pc=sum(1 for p in b if p);NB=12000 if pc>=18 else 20000 if pc>=12 else 30000
  if len(ms)==1:return ms[0]
- bm=ms[0]
+ bm=ms[0];N=0
  for d in range(1,10):
-  N=0
   try:bm=rt(b,s,ms,d,q)
   except TimeoutError:break
  return bm
