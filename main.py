@@ -88,7 +88,7 @@ def rt(b,s,ms,d,q):
  return bm
 def ch(b,s,ms,q):
  global NB,N
- pc=sum(1 for p in b if p);NB=16000 if pc>=18 else 26000 if pc>=12 else 40000
+ pc=sum(1 for p in b if p);NB=12000 if pc>=18 else 20000 if pc>=12 else 30000
  if len(ms)==1:return ms[0]
  bm=ms[0];N=0
  for d in range(1,10):
